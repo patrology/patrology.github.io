@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест. Лекция 3. Мужи апостольские — Патрология</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico?v=2611261931" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon-32.png?v=2611261931">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2611261931">
+<link rel="stylesheet" href="assets/style.css?v=2611302002">
+
+<!-- Yandex.Metrika counter -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+ym(114222383, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114222383" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body class="protect">
+<header class="top">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Патрология</a>
+  <a class="author" href="https://orthos.org/eparkhiya/dukhovenstvo/perchenko-iliya-yur-evich/" target="_blank" rel="noopener">иерей Илья Перченко</a>
+</header>
+<div class="lec-hero">
+  <div class="wrap">
+    <p class="kicker">Патрология · Лекция 3</p>
+    <h1>Тест. Мужи апостольские</h1>
+    <p class="sub">10 вопросов, у каждого один верный ответ. Тест пройден только при 10 из 10. Даётся не более 3 попыток.</p>
+    <div class="hero-actions"><a class="btn ghost on-dark" href="lecture-3.html">Текст лекции</a></div>
+  </div>
+</div>
+<main class="wrap">
+  <form class="quiz" id="quiz" novalidate>
+    <p class="quiz-lead">Курс «Патрология», иерей Илья Перченко. Укажите фамилию, имя и кодовое слово. Фамилию и имя пишите одинаково при каждой попытке.</p>
+    <div id="result" class="quiz-result" hidden></div>
+    <div class="q-card">
+      <label class="lbl" for="student">Фамилия и имя</label>
+      <input id="student" name="student" type="text" autocomplete="name" required>
+      <p class="field-msg" id="name-msg" role="alert"></p>
+    </div>
+    <div class="q-card">
+      <label class="lbl" for="code">Кодовое слово</label>
+      <input id="code" name="code" type="text" autocomplete="off" required>
+      <p class="hint">Подсказка: имя покровителя богословских курсов (только имя).</p>
+      <p class="field-msg" id="code-msg" role="alert"></p>
+    </div>
+    <div id="questions"></div>
+    <div class="quiz-actions">
+      <button class="btn" id="submit" type="submit">Отправить</button>
+      <p class="attempts" id="attempts"></p>
+    </div>
+  </form>
+  <noscript><p>Для теста нужен JavaScript.</p></noscript>
+</main>
+<script>
+(function () {
+  var CODE = /^\s*[Лл][Ее][Оо][Нн][Тт][Ии][Йй]\s*$/;
+  var MAX = 3;
+  var STORE = 'patrology-quiz-3';
+  var QUESTIONS = [
+    { q: 'Кого называют мужами апостольскими в узком смысле?', a: 1, options: [
+      'Климента Александрийского, Оригена и Тертуллиана',
+      'Сщмч. Климента Римского, сщмч. Игнатия Богоносца и сщмч. Поликарпа Смирнского',
+      'Авторов «Дидахе», Послания Варнавы и «Пастыря» Ермы',
+      'Апостолов Петра, Павла и Иоанна'
+    ]},
+    { q: 'Каков повод Первого послания святого Климента к Коринфянам?', a: 0, options: [
+      'Смута в Коринфе: отстранение законных пресвитеров',
+      'Спор о дне празднования Пасхи',
+      'Учение, что Христос лишь казался человеком',
+      'Просьба прислать письма святого Игнатия'
+    ]},
+    { q: 'Где, когда и кем обретены мощи святого Климента?', a: 2, options: [
+      'В Риме, около 868 года, святым Мефодием',
+      'В Киеве, в 988 году, святым князем Владимиром',
+      'В Херсонесе, в 861 году, святым Константином (Кириллом) Философом',
+      'В Антиохии, около 107 года, после мученичества святого Игнатия'
+    ]},
+    { q: 'Как мощи святого Климента попали в Киев и где почивали?', a: 1, options: [
+      'Их привёз святой Кирилл; они почивали в Софийском соборе',
+      'Их привёз святой князь Владимир из Корсуни; они почивали в Десятинной церкви',
+      'Их перенёс папа Юлий; они почивали в храме святого Климента в Замоскворечье',
+      'Их обрёл митрополит Климент Смолятич в 1147 году'
+    ]},
+    { q: 'Сколько посланий святого Игнатия признано подлинными?', a: 0, options: [
+      'Семь — средняя редакция, которую называет Евсевий',
+      'Три — краткая сирийская редакция',
+      'Тринадцать — пространная редакция',
+      'Одно — только Послание к Римлянам'
+    ]},
+    { q: 'Какое выражение впервые встречается у святого Игнатия?', a: 3, options: [
+      '«Чистая жертва»',
+      '«Два пути»',
+      '«Символ веры»',
+      '«Кафолическая Церковь»'
+    ]},
+    { q: 'Как святой Игнатий называет Евхаристию?', a: 2, options: [
+      '«Чистая жертва»',
+      '«Хлеб, рассеянный по холмам»',
+      '«Врачевство бессмертия»',
+      '«Путь жизни»'
+    ]},
+    { q: 'Сколько лет, по его словам, святой Поликарп служил Христу?', a: 1, options: [
+      '33 года',
+      '86 лет',
+      '70 лет',
+      '100 лет'
+    ]},
+    { q: 'Что сближает «Послание Варнавы» с «Дидахе»?', a: 2, options: [
+      'Семь посланий, написанных по дороге в Рим',
+      'Описание мученичества очевидцами',
+      'Учение о двух путях',
+      'Образ Церкви как строящейся башни'
+    ]},
+    { q: 'Какова главная тема «Пастыря» Ермы?', a: 0, options: [
+      'Покаяние',
+      'Апостольское преемство',
+      'Спор о дне Пасхи',
+      'Аллегорическое толкование числа 318'
+    ]}
+  ];
+
+  var form = document.getElementById('quiz');
+  var list = document.getElementById('questions');
+  var result = document.getElementById('result');
+  var nameMsg = document.getElementById('name-msg');
+  var codeMsg = document.getElementById('code-msg');
+  var attempts = document.getElementById('attempts');
+  var nameInput = document.getElementById('student');
+  var mem = {};
+
+  QUESTIONS.forEach(function (item, i) {
+    var fs = document.createElement('fieldset');
+    fs.className = 'q-card';
+    fs.id = 'q' + i;
+    var legend = document.createElement('legend');
+    legend.textContent = (i + 1) + '. ' + item.q;
+    fs.appendChild(legend);
+    item.options.forEach(function (text, j) {
+      var label = document.createElement('label');
+      label.className = 'opt';
+      var input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'q' + i;
+      input.value = String(j);
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(text));
+      fs.appendChild(label);
+    });
+    list.appendChild(fs);
+  });
+
+  function norm(value) {
+    return value.trim().replace(/\s+/g, ' ').replace(/ё/gi, 'е').toLowerCase();
+  }
+  function read() {
+    try { return JSON.parse(localStorage.getItem(STORE) || '{}'); }
+    catch (e) { return mem; }
+  }
+  function write(data) {
+    mem = data;
+    try { localStorage.setItem(STORE, JSON.stringify(data)); }
+    catch (e) {}
+  }
+  function record() {
+    var id = norm(nameInput.value);
+    return id ? read()[id] : null;
+  }
+  function locked(rec) {
+    return !!(rec && (rec.passed || rec.n >= MAX));
+  }
+  function setFormLocked(on) {
+    list.querySelectorAll('input').forEach(function (input) { input.disabled = on; });
+    document.getElementById('submit').disabled = on;
+  }
+  function clearMarks() {
+    QUESTIONS.forEach(function (_, i) {
+      var card = document.getElementById('q' + i);
+      card.classList.remove('is-wrong', 'is-right');
+      var key = card.querySelector('.key');
+      if (key) key.remove();
+    });
+  }
+  function note() {
+    var rec = record();
+    if (!norm(nameInput.value)) { attempts.textContent = ''; return; }
+    if (!rec) { attempts.textContent = 'Можно ответить 3 раза.'; return; }
+    if (rec.passed) { attempts.textContent = 'Этот тест уже сдан.'; return; }
+    if (rec.n >= MAX) { attempts.textContent = 'Попытки закончились.'; return; }
+    attempts.textContent = 'Использовано попыток: ' + rec.n + ' из ' + MAX + '.';
+  }
+  function show(rec) {
+    var score = QUESTIONS.length - rec.wrong.length;
+    var done = locked(rec);
+    result.hidden = false;
+    result.className = 'quiz-result' + (rec.passed ? ' ok' : '');
+    var html = '<h2>' + (rec.passed ? 'Тест пройден' : 'Тест не пройден') + ': ' + score + ' из 10</h2>';
+    if (rec.passed) {
+      html += '<p>Все ответы верные.</p>';
+    } else if (rec.n < MAX) {
+      html += '<p>Есть ошибки. Перечитайте лекцию и пройдите тест ещё раз. Осталось попыток: ' + (MAX - rec.n) + '.</p>';
+      html += '<p>Вопросы, где ответ неверный:</p><ul>';
+      rec.wrong.forEach(function (i) { html += '<li>' + (i + 1) + '. ' + QUESTIONS[i].q + '</li>'; });
+      html += '</ul>';
+    } else {
+      html += '<p>Попытки закончились. Четвёртая и последующие не засчитываются.</p>';
+      html += '<p>Вопросы, где ответ неверный:</p><ul>';
+      rec.wrong.forEach(function (i) { html += '<li>' + (i + 1) + '. ' + QUESTIONS[i].q + '</li>'; });
+      html += '</ul>';
+    }
+    result.innerHTML = html;
+    clearMarks();
+    QUESTIONS.forEach(function (item, i) {
+      var card = document.getElementById('q' + i);
+      var ok = rec.answers[i] === item.a;
+      card.classList.add(ok ? 'is-right' : 'is-wrong');
+      card.querySelectorAll('input').forEach(function (input) {
+        input.checked = Number(input.value) === rec.answers[i];
+      });
+      if (!ok && done) {
+        var key = document.createElement('p');
+        key.className = 'key';
+        key.textContent = 'Верный ответ: ' + item.options[item.a];
+        card.appendChild(key);
+      }
+    });
+    setFormLocked(done);
+    document.getElementById('submit').textContent = rec.passed ? 'Тест сдан' : (rec.n >= MAX ? 'Попытки закончились' : 'Отправить');
+    note();
+    result.scrollIntoView({ block: 'nearest' });
+  }
+
+  nameInput.addEventListener('input', function () {
+    nameMsg.textContent = '';
+    var rec = record();
+    if (locked(rec)) show(rec);
+    else {
+      result.hidden = true;
+      clearMarks();
+      setFormLocked(false);
+      document.getElementById('submit').textContent = 'Отправить';
+      note();
+    }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    nameMsg.textContent = '';
+    codeMsg.textContent = '';
+    if (!nameInput.value.trim()) { nameMsg.textContent = 'Укажите фамилию и имя.'; nameInput.focus(); return; }
+    if (!CODE.test(document.getElementById('code').value)) { codeMsg.textContent = 'Неверное кодовое слово.'; document.getElementById('code').focus(); return; }
+    var unanswered = QUESTIONS.some(function (_, i) { return !form.querySelector('input[name="q' + i + '"]:checked'); });
+    if (unanswered) {
+      var empty = QUESTIONS.findIndex(function (_, i) { return !form.querySelector('input[name="q' + i + '"]:checked'); });
+      result.hidden = false;
+      result.className = 'quiz-result';
+      result.innerHTML = '<h2>Ответьте на все вопросы</h2><p>Не выбран ответ на вопрос ' + (empty + 1) + '.</p>';
+      document.getElementById('q' + empty).scrollIntoView({ block: 'center' });
+      return;
+    }
+    var id = norm(nameInput.value);
+    var data = read();
+    var rec = data[id] || { n: 0, passed: false, wrong: [], answers: [] };
+    if (locked(rec)) { show(rec); return; }
+    var answers = [];
+    var wrong = [];
+    QUESTIONS.forEach(function (item, i) {
+      var chosen = Number(form.querySelector('input[name="q' + i + '"]:checked').value);
+      answers.push(chosen);
+      if (chosen !== item.a) wrong.push(i);
+    });
+    rec.n += 1;
+    rec.passed = wrong.length === 0;
+    rec.answers = answers;
+    rec.wrong = wrong;
+    data[id] = rec;
+    write(data);
+    show(rec);
+  });
+})();
+</script>
+<footer class="foot"><p>Курс «Патрология» · иерей Илья Перченко</p><div class="org"><a class="org-link" href="https://pokrovgrodno.org/ru/content/obshchaya-informaciya-lekcii" target="_blank" rel="noopener"><span class="emblem"><img src="assets/emblem.png" alt="Эмблема Свято-Покровского собора г. Гродно" draggable="false"></span><span class="org-text"><strong>Православный богословский образовательный центр им. прп. Леонтия (Карповича), архимандрита Виленского</strong><span>при кафедральном соборе Покрова Пресвятой Богородицы г. Гродно</span><small>Гродненской епархии<br>Белорусской Православной Церкви<br>(Белорусского Экзархата Московского Патриархата)</small></span></a></div></footer>
+</body>
+</html>
