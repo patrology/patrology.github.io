@@ -66,7 +66,7 @@
     var e = (window.SLIDE_EMBED || {})[cur];
     if (!e) { emb.hidden = true; emb.innerHTML = ''; embFor = null; return; }
     if (embFor !== cur) {
-      emb.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + e.yt + '?rel=0" title="' + e.title.replace(/"/g, '&quot;') +
+      emb.innerHTML = '<iframe src="' + (e.src || ('https://www.youtube-nocookie.com/embed/' + e.yt + '?rel=0')) + '" title="' + e.title.replace(/"/g, '&quot;') +
         '" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
       embFor = cur;
     }
